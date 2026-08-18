@@ -12,9 +12,20 @@
 # Python caches and local environments
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
 env/
+
+# Node dependencies and Taro build output
+node_modules/
+frontend/dist/
+frontend/.swc/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Environment and secret files
 .env

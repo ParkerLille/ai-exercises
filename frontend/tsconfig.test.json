@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "isolatedModules": false,
+    "outDir": ".test-output"
+  },
+  "include": ["src/types/domain.ts", "src/utils/scoring.ts", "src/utils/*.test.ts", "src/utils/quiz-flow.ts"],
+  "exclude": []
+}
