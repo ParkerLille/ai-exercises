@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>鱼皮 AI 闯关 - 学习中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23FFD447'/%3E%3Cpath d='M18 46 43 21l6 6-25 25-9 2z' fill='%23FFFDF5' stroke='%23202020' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="prototype-shell">
+  <header class="review-header topbar">
+    <a class="brand" href="01-core-flow.html">鱼皮 AI 闯关</a>
+    <nav class="review-nav" aria-label="原型分组">
+      <a href="01-core-flow.html">核心闯关</a><a href="02-learning-center.html" aria-current="page">学习中心</a><a href="03-source-library.html">资料库</a><a href="04-social-growth.html">学习圈</a>
+    </nav><span class="group-label">GROUP 02 / 学习中心</span>
+  </header>
+  <main class="review-wall">
+    <header class="wall-heading"><div><span class="eyebrow">看见每一次学习积累</span><h1>学习中心 · 7 屏</h1></div><p>档案、复习与报告完整状态</p></header>
+    <section class="phone-grid boards" aria-label="学习中心手机原型">
+      <article class="phone" aria-labelledby="learn-archive">
+        <header class="phone-status app-bar phone-head"><strong>学习档案</strong><small>09:41 · 已连续 12 天</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">我的学习档案</span><span class="mark">优</span>
+          <p class="eyebrow">持续学习者 · 林小满</p><h2 id="learn-archive">最近 30 天，脑力值涨了 386</h2>
+          <div class="comic-note coach"><span class="pencil">✎</span><div class="speech">AI 教练说你进步很快，易错点也快拿下了。</div></div>
+          <div class="stat-row stats"><div class="stat"><b>128</b><small>闯关题</small></div><div class="stat"><b>86%</b><small>正确率</small></div><div class="stat"><b>9.2h</b><small>专注时长</small></div></div>
+          <section class="panel note"><b>本周目标 · 18 / 24 题</b><div class="progress meter"><span style="width:75%"></span></div><p>再过 6 题，就能拿下“稳稳的”徽章。</p></section>
+          <h3>学科战况</h3><div class="list"><div class="list-item list-row"><b>数学 · 一次函数</b><span class="chip pill green">进步 18%</span></div><div class="list-item list-row"><b>英语 · 完成时</b><span class="chip pill">稳定</span></div><div class="list-item list-row"><b>物理 · 浮力</b><span class="chip pill red">待复习</span></div></div>
+          <div class="actions"><button class="btn btn-secondary secondary" data-toast="成长海报已存到相册">分享档案</button><button class="btn btn-primary" data-modal="#term-goal">调整目标</button></div>
+        </div>
+        <nav class="bottom-nav" aria-label="底部导航"><button class="icon-btn"><i data-lucide="map"></i>闯关</button><button class="icon-btn"><i data-lucide="book-open"></i>学习</button><button class="icon-btn"><i data-lucide="user"></i>我的</button></nav>
+        <div class="modal hidden" id="term-goal"><div class="modal-inner panel"><h3>本周闯关目标</h3><input class="input" type="number" value="24" aria-label="目标题数"><div class="actions"><button class="btn btn-secondary secondary" data-close>取消</button><button class="btn btn-primary" data-close data-toast="目标已改好">保存</button></div></div></div>
+      </article>
+
+      <article class="phone" aria-labelledby="learn-history">
+        <header class="phone-status app-bar phone-head"><strong>历史闯关</strong><small>共 23 次</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">闯关脚印</span><h2 id="learn-history">翻翻以前打过的关</h2>
+          <div class="tabs" data-tabs><button class="active" data-tab="all">全部</button><button data-tab="done">已通关</button><button data-tab="redo">可重练</button></div>
+          <div class="tab-panel active" data-panel="all"><div class="list"><div class="list-item list-row"><div><b>一次函数 · 斜率追击战</b><p>今天 08:12 · 8 分钟</p></div><span class="chip pill green">9/10</span></div><div class="list-item list-row"><div><b>英语完成时 · 时间侦探</b><p>昨天 20:34 · 12 分钟</p></div><span class="chip pill">8/10</span></div><div class="list-item list-row"><div><b>浮力 · 浴缸里的物理</b><p>8 月 13 日 · 14 分钟</p></div><span class="chip pill red">6/10</span></div><div class="list-item list-row"><div><b>古诗词 · 月亮到底多忙</b><p>8 月 11 日 · 7 分钟</p></div><span class="chip pill green">10/10</span></div></div></div>
+          <div class="tab-panel" data-panel="done"><section class="panel note"><b>漂亮收官 17 次</b><p>其中 6 次满分，最近通关速度快了 2 分 18 秒。</p></section></div>
+          <div class="tab-panel" data-panel="redo"><section class="panel note redline"><b>3 关值得重练</b><p>浮力、相似三角形、英语被动语态。</p><button class="btn btn-primary" data-toast="已从浮力关开始重练">开始重练</button></section></div>
+        </div>
+        <nav class="bottom-nav"><button class="icon-btn"><i data-lucide="house"></i>首页</button><button class="icon-btn"><i data-lucide="history"></i>记录</button><button class="icon-btn"><i data-lucide="notebook-tabs"></i>错题</button></nav>
+      </article>
+
+      <article class="phone" aria-labelledby="learn-errors">
+        <header class="phone-status app-bar phone-head"><strong>错题本</strong><small>待消灭 14 题</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">红笔重点区</span><h2 id="learn-errors">错过一次，别错第二次</h2>
+          <div class="tabs" aria-label="错题筛选"><button class="active" data-filter="all">全部 14</button><button data-filter="math">数学</button><button data-filter="physics">物理</button></div>
+          <div class="list"><div class="list-item list-row" data-kind="math"><div><b>一次函数图像经过哪一象限？</b><p>同类错 3 次 · 昨天收录</p></div><span class="chip pill red">顽固</span></div><div class="list-item list-row" data-kind="physics"><div><b>漂浮时浮力与重力的关系</b><p>概念混淆 · 8 月 13 日</p></div><span class="chip pill">待复习</span></div><div class="list-item list-row" data-kind="math"><div><b>全等三角形的判定条件</b><p>漏看“对应边” · 8 月 10 日</p></div><span class="chip pill green">快掌握</span></div></div>
+          <section class="comic-note note redline"><b>AI 提醒</b><p>你不是不会，只是读题时有一点着急。</p></section>
+          <div class="actions"><button class="btn btn-secondary secondary" data-toast="已导出本周错题卷">导出错题卷</button><button class="btn btn-primary" data-action="practice" data-toast="已生成 8 题专项练习">专项练习</button></div>
+        </div>
+        <nav class="bottom-nav"><button class="icon-btn"><i data-lucide="book-check"></i>复习</button><button class="icon-btn"><i data-lucide="notebook-pen"></i>错题</button><button class="icon-btn"><i data-lucide="chart-no-axes-column"></i>报告</button></nav>
+      </article>
+
+      <article class="phone" aria-labelledby="learn-plan">
+        <header class="phone-status app-bar phone-head"><strong>复习计划</strong><small>周日 · 第 4 周</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">今日任务条</span><h2 id="learn-plan">留给自己的 25 分钟</h2>
+          <section class="panel ruled"><b>8 月 16 日 · 今日三件事</b><div class="list"><label class="switch list-item"><span>一次函数错题 6 道</span><input type="checkbox" data-toggle checked></label><label class="switch list-item"><span>浮力概念闪卡 8 张</span><input type="checkbox" data-toggle></label><label class="switch list-item"><span>完成时口袋测验</span><input type="checkbox" data-toggle></label></div></section>
+          <p><b>完成 1 / 3</b></p><div class="progress meter"><span style="width:33%"></span></div>
+          <div class="comic-note coach"><span class="pencil">✓</span><div class="speech">先做最短的那项，启动比完美重要。</div></div>
+          <h3>接下来</h3><div class="list"><div class="list-item list-row"><b>周一 · 相似三角形</b><span class="chip pill">18 分钟</span></div><div class="list-item list-row"><b>周二 · 英语听力</b><span class="chip pill">20 分钟</span></div></div>
+          <button class="btn btn-primary" data-toast="今日复习计时开始：25:00">开始专注</button>
+        </div>
+        <nav class="bottom-nav"><button class="icon-btn"><i data-lucide="calendar-days"></i>计划</button><button class="icon-btn"><i data-lucide="timer"></i>专注</button><button class="icon-btn"><i data-lucide="settings-2"></i>调整</button></nav>
+      </article>
+
+      <article class="phone" aria-labelledby="learn-map">
+        <header class="phone-status app-bar phone-head"><strong>知识地图</strong><small>数学 · 18/32</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">地图卷 · 数学岛</span><h2 id="learn-map">沿着方格纸去下一站</h2>
+          <div class="tabs"><button class="active" data-filter="all">全部</button><button data-filter="math">代数</button><button data-filter="geometry">几何</button></div>
+          <section class="panel ruled" aria-label="知识点路线"><div class="list"><div class="list-item list-row" data-kind="math"><div><b>① 整式运算</b><p>已掌握 · 三星</p></div><i data-lucide="circle-check-big"></i></div><div class="list-item list-row" data-kind="math"><div><b>② 一次函数</b><p>当前位置 · 18/24 星</p></div><span class="chip pill red">脚下</span></div><div class="list-item list-row" data-kind="geometry"><div><b>③ 相似三角形</b><p>还差 2 星解锁</p></div><i data-lucide="lock-keyhole"></i></div><div class="list-item list-row" data-kind="geometry"><div><b>④ 四边形营地</b><p>完成上一站后开放</p></div><i data-lucide="flag"></i></div></div></section>
+          <div class="comic-note coach"><span class="pencil">↗</span><div class="speech">支线“函数图像涂鸦”能补两颗星。</div></div>
+          <button class="btn btn-primary" data-toast="已进入函数图像涂鸦支线">去补星</button>
+        </div>
+        <nav class="bottom-nav"><button class="icon-btn"><i data-lucide="map"></i>地图</button><button class="icon-btn"><i data-lucide="star"></i>星星</button><button class="icon-btn"><i data-lucide="trophy"></i>终点</button></nav>
+      </article>
+
+      <article class="phone" aria-labelledby="learn-reports">
+        <header class="phone-status app-bar phone-head"><strong>报告归档</strong><small>2026 秋季</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">成长报告柜</span><h2 id="learn-reports">每一张都有进步证据</h2>
+          <div class="tabs"><button class="active" data-filter="all">全部</button><button data-filter="weekly">周报</button><button data-filter="topic">专题</button></div>
+          <div class="list"><button class="option list-item" data-kind="weekly" data-toast="正在打开 8 月 10 日至 16 日周报"><b>第 4 周学习周报</b><p>正确率 86% · 专注 126 分钟</p></button><button class="option list-item" data-kind="topic" data-toast="正在打开一次函数专题报告"><b>一次函数专题报告</b><p>掌握度从 62% 升至 84%</p></button><button class="option list-item" data-kind="weekly" data-toast="正在打开第 3 周学习周报"><b>第 3 周学习周报</b><p>新掌握 4 个知识点</p></button><button class="option list-item" data-kind="topic" data-toast="正在打开浮力诊断单"><b>浮力诊断单</b><p>建议回看：漂浮与悬浮</p></button></div>
+          <section class="panel note"><b>AI 学习观察</b><p>“小满开始主动记录错误原因，复习效率提高了很多。”</p></section>
+        </div>
+        <nav class="bottom-nav"><button class="icon-btn"><i data-lucide="archive"></i>归档</button><button class="icon-btn"><i data-lucide="share-2"></i>分享</button><button class="icon-btn"><i data-lucide="printer"></i>打印</button></nav>
+      </article>
+
+      <article class="phone" aria-labelledby="learn-detail">
+        <header class="phone-status app-bar phone-head"><button class="icon-btn" aria-label="返回"><i data-lucide="arrow-left"></i></button><strong>第 4 周学习周报</strong><small>8.10—8.16</small></header>
+        <div class="phone-screen page-body phone-body">
+          <span class="chip state-tag">AI 已生成</span><span class="mark">A</span><h2 id="learn-detail">先稳住正确率，再冲速度</h2>
+          <div class="stat-row stats"><div class="stat"><b>42</b><small>完成题目</small></div><div class="stat"><b>86%</b><small>正确率</small></div><div class="stat"><b>126m</b><small>专注</small></div></div>
+          <h3>每日正确率</h3><div class="chart" aria-label="本周正确率柱状图"><i style="height:52%"></i><i style="height:68%"></i><i style="height:61%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:90%"></i><i style="height:86%"></i></div>
+          <section class="panel note"><b>本周亮点</b><p>一次函数连续两次 9/10；做题前主动圈出题眼 11 次。</p></section>
+          <section class="panel note redline"><b>下周别绕开</b><p>浮力的受力分析仍会漏画方向，安排 2 次短练。</p></section>
+          <details class="fold"><summary>查看 AI 学习建议</summary><p>周一先复盘 3 道典型错题，周三用生活例子口述浮力条件。</p></details>
+          <div class="actions"><button class="btn btn-secondary secondary" data-toast="周报 PDF 已生成">导出</button><button class="btn btn-primary" data-toast="周报已分享给好友">分享给好友</button></div>
+        </div>
+        <nav class="bottom-nav"><button class="icon-btn"><i data-lucide="file-chart-column"></i>报告</button><button class="icon-btn"><i data-lucide="message-square-text"></i>留言</button><button class="icon-btn"><i data-lucide="calendar-plus"></i>加计划</button></nav>
+      </article>
+    </section>
+  </main>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

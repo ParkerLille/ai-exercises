@@ -1,0 +1,29 @@
+# IDE and local workspace settings
+.idea/
+.vscode/
+
+# Local AI assistant configuration and generated skill assets
+.agents/
+.claude/
+
+# Browser automation artifacts
+.playwright-mcp/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+
+# OS metadata
+.DS_Store
+Thumbs.db

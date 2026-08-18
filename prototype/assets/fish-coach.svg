@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80" role="img" aria-labelledby="title desc">
+  <title id="title">小鱼学习教练</title>
+  <desc id="desc">一只戴着蓝色小帽、微笑摆尾的黄色卡通小鱼</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE36E"/>
+      <stop offset="1" stop-color="#F6B93B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="44" cy="72" rx="29" ry="4" fill="#17324D" opacity=".1"/>
+  <path d="M72 35c8-9 15-11 19-8-1 6-4 11-9 15 5 4 8 9 9 15-6 2-13-1-20-9" fill="#EF7468" stroke="#17324D" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M21 57c-9-9-10-23-3-34C27 9 51 6 66 17c13 10 15 30 3 42-12 12-36 11-48-2Z" fill="url(#body)" stroke="#17324D" stroke-width="3"/>
+  <path d="M36 60c4 6 10 9 17 8-3-8-8-12-17-8Z" fill="#F6B93B" stroke="#17324D" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M26 20c8-8 22-10 32-6l-4-8c-9-3-20-1-28 5Z" fill="#3878D9" stroke="#17324D" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M54 6c5 0 9 3 10 7-4 3-8 3-12 1Z" fill="#8A72D8" stroke="#17324D" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="31" cy="34" r="4" fill="#17324D"/>
+  <circle cx="55" cy="32" r="4" fill="#17324D"/>
+  <circle cx="30" cy="32.5" r="1.2" fill="#FFF"/>
+  <circle cx="54" cy="30.5" r="1.2" fill="#FFF"/>
+  <ellipse cx="24" cy="45" rx="5" ry="3" fill="#EF7468" opacity=".7"/>
+  <ellipse cx="62" cy="43" rx="5" ry="3" fill="#EF7468" opacity=".7"/>
+  <path d="M34 45c5 5 11 5 16 0" fill="none" stroke="#17324D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15 39c-7 1-10 5-10 11 6 1 11-1 15-6" fill="#46AA91" stroke="#17324D" stroke-width="3" stroke-linejoin="round"/>
+</svg>
