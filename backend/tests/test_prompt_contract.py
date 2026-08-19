@@ -22,3 +22,17 @@ def test_prompt_contains_dynamic_question_distribution(count, distribution):
 def test_prompt_rejects_unsupported_question_count():
     with pytest.raises(ValueError):
         question_distribution(2)
+
+
+def test_quiz_prompt_contains_complete_json_contract():
+    messages = build_quiz_prompt(3, "easy").format_messages(user_input="Python")
+    rendered = "\n".join(message.content for message in messages)
+
+    assert '"title"' in rendered
+    assert '"summary"' in rendered
+    assert '"questions"' in rendered
+    assert '"id": "q1"' in rendered
+    assert '"options":' in rendered
+    assert '"key": "A"' in rendered
+    assert '"text": "[]"' in rendered
+    assert '"answer": ["A"]' in rendered

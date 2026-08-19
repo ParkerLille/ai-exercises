@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:weapp": "taro build --type weapp",
+    "build:weapp": "taro build --type weapp && node scripts/check-weapp-runtime.cjs",
     "dev:weapp": "taro build --type weapp --watch",
     "typecheck": "tsc --noEmit",
     "test": "tsc --project tsconfig.test.json && node .test-output/utils/scoring.test.js && node .test-output/utils/quiz-flow.test.js"

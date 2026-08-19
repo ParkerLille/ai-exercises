@@ -1,18 +1,17 @@
 from typing import Any
 
-from app.core.config import get_settings
 from app.core.errors import AppError
-from app.llm.openai_compatible_factory import create_chat_model
+from app.llm.deepseek_factory import create_chat_model
 from app.llm.output_schemas import QuizOutput
 from app.prompts.quiz_prompt import build_quiz_prompt
 
 
-SUPPORTED_METHODS = {"json_schema", "function_calling", "json_mode"}
+SUPPORTED_METHODS = {"json_mode"}
 
 
 class QuizChain:
     def __init__(self, model: Any = None, method: str | None = None) -> None:
-        configured_method = method or get_settings().llm_structured_output_method
+        configured_method = method or "json_mode"
         if configured_method not in SUPPORTED_METHODS:
             raise AppError(5001, "不支持的结构化输出方式", 500)
         chat_model = model or create_chat_model()

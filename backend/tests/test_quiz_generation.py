@@ -62,14 +62,19 @@ def test_prompt_describes_requested_distribution_instead_of_fixed_five():
     assert "3 道单选题" not in rendered
 
 
-@pytest.mark.parametrize("method", ["json_schema", "function_calling", "json_mode"])
-def test_quiz_chain_passes_structured_output_method_explicitly(method):
+def test_quiz_chain_uses_deepseek_json_mode_structured_output():
     class Model:
         def with_structured_output(self, schema, **kwargs):
-            assert kwargs["method"] == method
+            assert kwargs["method"] == "json_mode"
             return FakeQuizChain(quiz_payload(3))
 
-    QuizChain(model=Model(), method=method)
+    QuizChain(model=Model())
+
+
+@pytest.mark.parametrize("method", ["json_schema", "function_calling"])
+def test_quiz_chain_rejects_non_deepseek_structured_output_methods(method):
+    with pytest.raises(AppError):
+        QuizChain(model=object(), method=method)
 
 
 @pytest.mark.parametrize("result", [None, {}, {"title": "x", "summary": "y", "questions": []}])
@@ -89,12 +94,57 @@ def test_service_rejects_business_invalid_question_distribution():
     assert error.value.code == 4003
 
 
-def test_model_factory_fails_explicitly_when_provider_config_is_missing():
-    from app.llm.openai_compatible_factory import create_chat_model
+def test_chat_deepseek_reads_credentials_and_base_url_from_environment(monkeypatch):
+    from langchain_deepseek import ChatDeepSeek
 
-    with pytest.raises(AppError) as error:
-        create_chat_model(Settings(llm_api_key="", llm_quiz_model=""))
-    assert error.value.code == 5001
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-key")
+    monkeypatch.setenv("DEEPSEEK_API_BASE", "https://deepseek.example/v1")
+
+    model = ChatDeepSeek(model="deepseek-chat")
+
+    assert model.api_key is not None
+    assert model.api_key.get_secret_value() == "test-key"
+    assert model.api_base == "https://deepseek.example/v1"
+
+
+def test_model_factory_loads_deepseek_environment_from_dotenv(tmp_path, monkeypatch):
+    import app.llm.deepseek_factory as factory
+
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "DEEPSEEK_API_KEY=dotenv-key\n"
+        "DEEPSEEK_API_BASE=https://dotenv.deepseek.example/v1\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(factory, "ENV_FILE", env_file)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_BASE", raising=False)
+
+    model = factory.create_chat_model()
+
+    assert model.api_key is not None
+    assert model.api_key.get_secret_value() == "dotenv-key"
+    assert model.api_base == "https://dotenv.deepseek.example/v1"
+
+
+def test_model_factories_only_pass_model_name(monkeypatch):
+    import app.llm.deepseek_factory as factory
+
+    calls = []
+
+    class FakeChatDeepSeek:
+        def __init__(self, **kwargs):
+            calls.append(kwargs)
+
+    monkeypatch.setattr(factory, "ChatDeepSeek", FakeChatDeepSeek)
+
+    factory.create_chat_model()
+    factory.create_report_chat_model()
+
+    assert calls == [
+        {"model": "deepseek-v4-flash"},
+        {"model": "deepseek-v4-flash"},
+    ]
 
 
 def test_api_maps_validation_and_business_errors_without_leaking_provider_details():

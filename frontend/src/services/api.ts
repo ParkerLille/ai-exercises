@@ -2,7 +2,9 @@ import Taro from '@tarojs/taro'
 
 import type { ApiResponse, Quiz, QuizRequest, Report, ReportRequest } from '../types/domain'
 
-const API_BASE_URL = (process.env.TARO_APP_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+declare const TARO_APP_API_BASE_URL: string
+
+const API_BASE_URL = TARO_APP_API_BASE_URL.replace(/\/$/, '')
 
 function errorMessage(error: unknown): string {
   if (error && typeof error === 'object' && 'errMsg' in error) return String(error.errMsg)
