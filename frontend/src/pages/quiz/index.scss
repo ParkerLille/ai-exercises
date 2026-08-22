@@ -1,4 +1,7 @@
 .question { display: block; margin: 15px 0; color: #17324d; font-size: 22px; font-weight: 800; line-height: 1.45; }
 .explanation { margin-top: 16px; border-top: 1px solid #dce7ed; border-bottom: 1px solid #dce7ed; }
-.explanation-toggle { width: 100%; min-height: 88px; padding: 12px 0; border: 0; border-radius: 0; background: transparent; color: #17324d; font-size: 13px; font-weight: 800; text-align: left; }
+.explanation-toggle { display: inline-flex; width: auto; min-height: 40px; margin: 0; padding: 10px 2px; align-items: center; gap: 8px; border: 0; border-radius: 0; background: transparent; color: #17324d; font-size: 13px; font-weight: 800; line-height: 20px; }
+.explanation-toggle::after { display: none; }
+.explanation-arrow { width: 8px; height: 8px; border-right: 2px solid #3878d9; border-bottom: 2px solid #3878d9; transform: rotate(45deg) translateY(-2px); transform-origin: center; }
+.explanation-toggle.open .explanation-arrow { transform: rotate(225deg) translate(-1px, -1px); }
 .explanation-text { display: block; padding: 0 0 14px; color: #61758a; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }

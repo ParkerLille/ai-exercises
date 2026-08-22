@@ -31,6 +31,14 @@ const indexStyles = fs.readFileSync(
   path.join(distRoot, 'pages', 'index', 'index.wxss'),
   'utf8'
 )
+const quizStyles = fs.readFileSync(
+  path.join(distRoot, 'pages', 'quiz', 'index.wxss'),
+  'utf8'
+)
+const quizMarkup = fs.readFileSync(
+  path.join(distRoot, 'pages', 'quiz', 'index.js'),
+  'utf8'
+)
 
 if (!indexStyles.includes('padding:56rpx 40rpx 72rpx')) {
   throw new Error(
@@ -38,5 +46,22 @@ if (!indexStyles.includes('padding:56rpx 40rpx 72rpx')) {
   )
 }
 
+if (
+  !quizStyles.includes('.explanation-toggle{') ||
+  !quizStyles.includes('display:inline-flex') ||
+  !quizStyles.includes('width:auto')
+) {
+  throw new Error('Explanation toggle must use a compact inline click target')
+}
+
+if (!quizStyles.includes('.explanation-toggle.open .explanation-arrow{')) {
+  throw new Error('Explanation arrow must flip with the expanded state')
+}
+
+if (!quizMarkup.includes('explanation-arrow')) {
+  throw new Error('Explanation toggle must render an arrow before its label')
+}
+
 console.log('WeChat runtime bundle contains no process.env references')
 console.log('WeChat styles preserve the 375px prototype scale')
+console.log('Explanation toggle uses a compact click target and stateful arrow')
