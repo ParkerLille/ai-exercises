@@ -55,6 +55,7 @@ export interface Report {
 export interface QuizSession {
   quiz: Quiz
   records: AnswerRecord[]
+  client_submission_id?: string
 }
 
 export interface ApiResponse<T> {

@@ -1,0 +1,6 @@
+.page { min-height: 100vh; padding: 28px 20px; background: #edf4f7; color: #17324d; }
+.surface { padding: 22px 18px; border: 1px solid #dce7ed; border-radius: 22px; background: #fff; }
+.state { display: block; color: #3878d9; font-weight: 800; margin-bottom: 16px; }
+.title { display: block; font-size: 24px; font-weight: 900; margin-bottom: 20px; }
+.stats { display: flex; gap: 9px; margin: 18px 0; }.stat { flex: 1; padding: 12px 5px; border-radius: 14px; background: #f7faf9; text-align: center; }.strong { display: block; font-size: 21px; font-weight: 900; }
+.btn { width: 100%; min-height: 46px; margin-top: 12px; border: 0; border-radius: 14px; background: #3878d9; color: #fff; font-weight: 800; }.secondary { background: #e8f1ff; color: #3878d9; }.note { margin-top: 14px; padding: 12px; background: #fff0ed; color: #bd5147; }

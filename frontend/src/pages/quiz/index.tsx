@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button, Text, View } from '@tarojs/components'
 import type { Question, QuizSession } from '../../types/domain'
-import { generateReport } from '../../services/api'
-import { getQuizSession, goHome, goReport, saveQuizSession, saveReport } from '../../utils/navigation'
+import { archiveAttempt, generateReport } from '../../services/api'
+import { getAccessToken } from '../../utils/auth-storage'
+import { getQuizSession, getSubmissionId, goHome, goReport, saveQuizSession, saveReport } from '../../utils/navigation'
 import { appendAnswer, buildReportPayload, elapsedDuration } from '../../utils/quiz-flow'
 import { isAnswerCorrect, questionTypeLabel } from '../../utils/scoring'
 import './index.scss'
@@ -55,6 +56,14 @@ export default function QuizPage() {
       const completedSession = latestSession.current || session
       const report = await generateReport(buildReportPayload(completedSession))
       saveReport(report)
+      if (getAccessToken()) {
+        await archiveAttempt({
+          client_submission_id: getSubmissionId(completedSession),
+          quiz: completedSession.quiz,
+          answer_records: completedSession.records,
+          report
+        })
+      }
       goReport()
     } catch (e) { setError(e instanceof Error ? e.message : '报告生成失败，请重试') } finally { setLoading(false) }
   }
